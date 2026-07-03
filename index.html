@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Codify LMS — Вход</title>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="card" id="roleStep">
+    <h2>Добро пожаловать в Codify</h2>
+    <p>Выберите вашу роль в системе:</p>
+    <div class="btn-group">
+        <button class="role-btn student" onclick="selectRole('student')">Я ученик</button>
+        <button class="role-btn mentor" onclick="selectRole('mentor')">Я ментор</button>
+    </div>
+</div>
+
+<div class="card" id="authStep" style="display: none;">
+    <h2>Авторизация</h2>
+    <p>Войдите через Google для подтверждения роли</p>
+    <div class="google-btn-container">
+        <div id="g_id_onload"
+             data-client_id="ВАШ_GOOGLE_CLIENT_ID.apps.googleusercontent.com"
+             data-callback="handleGoogleLogin">
+        </div>
+        <div class="g_id_signin" data-type="standard" data-theme="filled_blue" data-shape="pill"></div>
+    </div>
+    <button class="bypass-btn" onclick="fakeGoogleLogin()">Тест без Google</button>
+</div>
+
+<div class="card" id="nameStep" style="display: none;">
+    <h2>Как вас зовут?</h2>
+    <p>Пожалуйста, введите ваше настоящее имя и фамилию</p>
+    <input type="text" id="userNameInput" placeholder="Иван Иванов">
+    <button class="submit-btn" onclick="saveNameAndRedirect()">Продолжить</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
