@@ -26,9 +26,8 @@ function generateQR() {
     const timestamp = Math.floor(Date.now() / 1000);
     const studentName = localStorage.getItem('userName');
     
-    
-    const baseUrl = window.location.origin;
-    
+    // window.location.origin сам поймет адрес Vercel (например, https://xxx.vercel.app)
+    const baseUrl = window.location.origin; 
     
     qr.value = `${baseUrl}/dashboard.html?scan_name=${encodeURIComponent(studentName)}&time=${timestamp}`;
 }
